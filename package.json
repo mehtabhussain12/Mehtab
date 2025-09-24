@@ -9,6 +9,7 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@emailjs/browser": "^4.4.1",
     "@material/button": "^14.0.0",
     "@mui/material": "^5.15.11",
     "class-variance-authority": "^0.7.0",

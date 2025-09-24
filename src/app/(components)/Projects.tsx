@@ -1,105 +1,152 @@
-"use client"
+"use client";
 import React, { useState, useEffect } from "react";
 import Skills from "./Skills";
 
 const Projects = () => {
-  const [selectedProject, setSelectedProject] = useState<number | null>(null)
+  const [selectedProject, setSelectedProject] = useState<number | null>(null);
+
   const data = [
     {
       id: 1,
       img: "Project1.png",
       name: "Ecobazar",
       description:
-        "Ecobazar is an eco-friendly e-commerce platform created with React and Tailwind CSS.",
+        "An eco-friendly e-commerce platform built with React and Tailwind CSS.",
       github: "https://github.com/mehtabhussain12/eCommerce-Shop-Website",
-      live: "https://e-commerce-shop-website-l1io.vercel.app/"
+      live: "https://e-commerce-shop-website-l1io.vercel.app/",
+      stack: ["React", "Tailwind CSS"],
     },
     {
       id: 2,
       img: "Project2.png",
       name: "Fasco",
       description:
-        "Fasco is an eco-friendly e-commerce platform created with React and Tailwind CSS.",
+        "Modern fashion store web app with responsive UI and smooth interactions.",
       github: "https://github.com/mehtabhussain12/FASCO",
-      live: "https://fasco-35cu.vercel.app/"
+      live: "https://fasco-35cu.vercel.app/",
+      stack: ["React", "Tailwind CSS"],
     },
     {
       id: 3,
       img: "Screenshot 2024-11-27 142913.png",
       name: "Toutem",
-      description: "Discover natural beauty at Toutem, your go-to e-commerce",
+      description:
+        "Discover natural beauty at Toutem — an elegant UI for an online store.",
       github: "https://github.com/mehtabhussain12/School",
-      live: "https://school-umber-ten.vercel.app/"
-    }
+      live: "https://school-umber-ten.vercel.app/",
+      stack: ["React", "CSS"],
+    },
+    {
+      id: 4,
+      img: "Screenshot 2025-09-24 104913.png",
+      name: "OLX Clone",
+      description:
+        "A functional OLX clone for buying & selling goods with authentication features.",
+      github: "https://github.com/mehtabhussain12/olx-auth",
+      live: "https://olx-auth-self.vercel.app/index.html",
+      stack: ["HTML", "CSS", "JS"],
+    },
+    {
+      id: 5,
+      img: "Screenshot 2025-09-24 105239.png",
+      name: "MarshTech",
+      description:
+        "A modern platform concept for food delivery services, built with React.",
+      github: "https://github.com/mehtabhussain12/itsmarshtech.com",
+      live: "https://itsmarshtech-com.vercel.app/",
+      stack: ["React", "Tailwind CSS"],
+    },
   ];
 
   useEffect(() => {
     setSelectedProject(data[0]?.id ?? null);
   }, []);
 
-  const handleProjectClick = (projectId: number | null) => {
-    setSelectedProject(projectId);
-  };
-
   return (
     <>
-      <div className="pt-12 min-h-screen sm:mb-0 mb-8">
-        <div className="sm:mx-44 mx-12 border-b-8 border-[#7733FF] pb-2">
-          <h1 className="text-white text-2xl">Projects</h1>
-        </div>
+      <section id="projects" className="py-16 bg-gradient-to-b from-black via-gray-900 to-gray-800">
+        <div className="container mx-auto px-6">
+          {/* Heading */}
+          <div className="text-center mb-12">
+            <h1 className="text-4xl md:text-5xl font-extrabold text-white">
+              My <span className="text-indigo-400">Projects</span>
+            </h1>
+            <p className="text-gray-400 mt-4 max-w-2xl mx-auto">
+              Here are some projects I’ve built to sharpen my skills and explore new
+              technologies. Each project helped me practice different aspects of
+              front-end development.
+            </p>
+          </div>
 
-        <div className="sm:flex sm:justify-evenly sm:mx-16 mt-20">
-          <div className="sm:flex sm:flex-col flex justify-around">
+          {/* Projects Grid */}
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
             {data.map((project) => (
               <div
                 key={project.id}
-                className="border-4 hover:border-gray-700 hover:shadow-lg hover:shadow-gray-600 rounded-full sm:w-32 sm:h-32 w-16 h-16 overflow-hidden sm:ml-12 ml-8 sm:mt-4 cursor-pointer"
-                onClick={() => handleProjectClick(project.id)}
+                className="bg-[#232732] rounded-xl overflow-hidden shadow-lg hover:scale-105 transform transition duration-300"
               >
-                <img
-                  className="rounded-full w-full h-full object-cover"
-                  src={project.img}
-                  alt={project.name}
-                />
+                {/* Image */}
+                <div className="relative group">
+                  <img
+                    src={project.img}
+                    alt={project.name}
+                    className="w-full h-48 object-cover group-hover:opacity-80 transition"
+                  />
+                  <div className="absolute inset-0 flex justify-center items-center bg-black bg-opacity-50 opacity-0 group-hover:opacity-100 transition">
+                    <a
+                      href={project.live}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="bg-indigo-600 hover:bg-indigo-700 text-white py-2 px-4 rounded-full font-semibold shadow-md"
+                    >
+                      View Live
+                    </a>
+                  </div>
+                </div>
+
+                {/* Info */}
+                <div className="p-5 text-center">
+                  <h3 className="text-xl font-bold text-white">{project.name}</h3>
+                  <p className="text-gray-400 text-sm mt-2">{project.description}</p>
+
+                  {/* Tech Stack */}
+                  <div className="flex flex-wrap justify-center gap-2 mt-4">
+                    {project.stack.map((tech, index) => (
+                      <span
+                        key={index}
+                        className="text-xs bg-gray-700 text-gray-300 px-3 py-1 rounded-full"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+
+                  {/* Buttons */}
+                  <div className="mt-6 flex justify-center gap-4">
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="bg-gray-700 hover:bg-gray-800 text-white py-2 px-4 rounded-full text-sm font-semibold"
+                    >
+                      View Code
+                    </a>
+                    <a
+                      href={project.live}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="bg-indigo-600 hover:bg-indigo-700 text-white py-2 px-4 rounded-full text-sm font-semibold"
+                    >
+                      Visit Site
+                    </a>
+                  </div>
+                </div>
               </div>
             ))}
           </div>
-
-          <div className="sm:flex items-center mt-4 sm:ml-44 bg-[#232732] sm:w-auto w-full shadow-custom rounded-lg">
-            {selectedProject &&
-              data.map((project) =>
-                project.id === selectedProject ? (
-                  <div
-                    key={project.id}
-                    className="sm:max-w-2xl w-full rounded-lg overflow-hidden p-6 text-center"
-                  >
-                    <img src={project.img} alt="" />
-                    <div className="mt-4">
-                      <p className="text-white sm:text-xl font-semibold">
-                        {project.name}
-                      </p>
-                      <p className="text-white leading-9">
-                        {project.description}
-                      </p>
-                    </div>
-                    <div className="mt-8 flex flex-col sm:flex-row justify-center">
-                      <button className="shadow-custom hover:bg-gray-700 text-white font-bold py-2 px-4 rounded-full mb-2 sm:mr-2">
-                        <a href={project.live} target="_blank" rel="noopener noreferrer">
-                          Visit Site
-                        </a>
-                      </button>
-                      <button className="shadow-custom hover:bg-gray-700 text-white font-bold py-2 px-4 rounded-full mb-2">
-                        <a href={project.github} target="_blank" rel="noopener noreferrer">
-                          View Code
-                        </a>
-                      </button>
-                    </div>
-                  </div>
-                ) : null
-              )}
-          </div>
         </div>
-      </div>
+      </section>
+
       <Skills />
     </>
   );
