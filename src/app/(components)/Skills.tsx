@@ -1,93 +1,75 @@
 "use client";
-import React, { FC } from "react";
-import Image from "next/image";
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation } from "swiper/modules";
-import "swiper/css";
-import { PiHandSwipeRightLight } from "react-icons/pi";
-import Contact from "./Contact";
 
-const Skills: FC = () => {
-  const languages = [
-    { name: "HTML", img: "/html.png" },
-    { name: "CSS", img: "/css.png" },
-    { name: "Tailwind", img: "/tailwind.png" },
-    { name: "JavaScript", img: "/js.png" },
-    { name: "TypeScript", img: "/typescript.png" }, // 🆕
-    { name: "React.js", img: "/react.png" },
-    { name: "Next.js", img: "/next.png" },
-    { name: "Firebase", img: "/firebase.png" }, // 🆕
-  ];
+import React, { useRef } from "react";
+import { motion, useInView } from "framer-motion";
+
+const skills = [
+  {
+    category: "Web Development",
+    items: ["React", "Next.js", "JavaScript", "HTML/CSS", "Vite", "Tailwind"],
+  },
+  {
+    category: "Backend & Database",
+    items: ["Firebase", "Supabase", "PostgreSQL", "Firestore", "REST APIs"],
+  },
+  {
+    category: "AI & Automation",
+    items: ["ChatGPT", "Claude", "Cursor", "v0", "WhatsApp Bots", "Prompt Engineering"],
+  },
+  {
+    category: "IT Support",
+    items: ["Hardware Troubleshooting", "OS Installation", "Networking", "System Config"],
+  },
+  {
+    category: "SaaS Architecture",
+    items: ["Multi-Tenancy", "Offline Sync", "PWA", "Row-Level Security"],
+  },
+];
+
+const Skills: React.FC = () => {
+  const ref = useRef<HTMLDivElement>(null);
+  const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <>
-      <div className="mt-24">
-        {/* Section Title */}
-        <div className="sm:mx-44 mx-12 border-b-8 border-[#7733FF] pb-2">
-          <h1 className="text-white text-2xl font-bold tracking-wide">
-            Skills
-          </h1>
-        </div>
+    <div className="section" ref={ref}>
+      <motion.div
+        initial={{ opacity: 0, y: 40 }}
+        animate={isInView ? { opacity: 1, y: 0 } : {}}
+        transition={{ duration: 0.6 }}
+        className="mb-16"
+      >
+        <p className="text-[#e8c47c] text-sm font-medium uppercase tracking-widest mb-3">
+          Skills
+        </p>
+        <h2 className="section-title">What I Work With</h2>
+      </motion.div>
 
-        {/* Subheading */}
-        <div className="flex justify-center pt-12 text-2xl text-white font-semibold">
-          <h1>Languages & Frameworks</h1>
-        </div>
-
-        {/* Mobile Swiper */}
-        <div className="sm:hidden">
-          <Swiper loop slidesPerView={1} spaceBetween={20} modules={[Navigation]}>
-            {languages.map((language) => (
-              <SwiperSlide key={language.name}>
-                <div className="flex justify-center mt-8">
-                  <div className="rounded-lg overflow-hidden w-44 h-44 flex items-center justify-center shadow-custom bg-[#232732] hover:scale-105 transition-transform duration-300">
-                    <Image
-                      src={language.img}
-                      alt={language.name}
-                      width={100}
-                      height={100}
-                    />
-                  </div>
-                </div>
-                <p className="text-white text-xl font-semibold mt-6 text-center">
-                  {language.name}
-                </p>
-              </SwiperSlide>
-            ))}
-          </Swiper>
-
-          {/* Swipe Icon */}
-          <div className="flex justify-end mr-6 mt-6">
-            <PiHandSwipeRightLight className="text-white text-4xl animate-pulse" />
-          </div>
-        </div>
-
-        {/* Desktop Grid */}
-        <div className="hidden sm:flex flex-wrap justify-center gap-12 mt-12">
-          {languages.map((language) => (
-            <div
-              key={language.name}
-              className="group w-44 h-44 flex flex-col items-center"
-            >
-              <div className="rounded-lg overflow-hidden w-44 h-44 flex items-center justify-center shadow-custom bg-[#232732] group-hover:scale-105 transition-transform duration-300">
-                <Image
-                  src={language.img}
-                  alt={language.name}
-                  width={100}
-                  height={100}
-                />
-              </div>
-              <p className="text-white text-xl font-semibold mt-6 text-center group-hover:text-[#7733FF] transition-colors">
-                {language.name}
-              </p>
+      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl">
+        {skills.map((skillGroup, i) => (
+          <motion.div
+            key={skillGroup.category}
+            initial={{ opacity: 0, y: 30 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.4, delay: 0.15 + i * 0.1 }}
+            className="bg-[#141414] border border-[#252525] rounded-xl p-8 hover:border-[#333] transition-colors"
+          >
+            <p className="text-[#e8c47c] text-xs font-bold uppercase tracking-widest mb-6">
+              {skillGroup.category}
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {skillGroup.items.map((item) => (
+                <span
+                  key={item}
+                  className="px-3 py-1.5 text-sm font-medium rounded bg-[#1c1c1c] text-[#aaa] border border-[#252525]"
+                >
+                  {item}
+                </span>
+              ))}
             </div>
-          ))}
-        </div>
+          </motion.div>
+        ))}
       </div>
-
-      {/* Contact Section */}
-      <Contact />
-    </>
+    </div>
   );
 };
 

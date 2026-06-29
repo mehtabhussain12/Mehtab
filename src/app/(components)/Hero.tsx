@@ -1,86 +1,95 @@
-import React from 'react'
-import Projects from './Projects'
-// import Aboutme from './Aboutme'
+"use client";
 
-const Hero = () => {
+import React from "react";
+import { motion } from "framer-motion";
+
+const Hero: React.FC = () => {
   return (
-    <>
-      <main className="flex flex-col items-center justify-center min-h-screen px-6 text-center bg-gradient-to-b from-gray-900 via-gray-800 to-black">
-        {/* Profile Image (optional) */}
-        <div className="mb-8">
-          {/* Uncomment if you want profile image */}
-          {/* <img 
-            src="/hero.png" 
-            alt="Mehtab Hussain" 
-            className="w-40 h-40 rounded-full shadow-lg border-4 border-gray-700 object-cover"
-          /> */}
-        </div>
+    <div className="relative min-h-[90vh] flex items-center justify-center">
+      <div className="section flex flex-col items-center text-center pt-32 pb-20">
 
-        {/* Heading */}
-        <h1 className="text-2xl md:text-3xl text-gray-300 font-medium">
-          Hey, my name is
-        </h1>
-        <h2 className="text-4xl md:text-6xl font-extrabold text-white mt-2">
-          Mehtab <span className="text-indigo-400">Hussain</span>
-        </h2>
+        <motion.div
+          initial={{ scale: 0, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ delay: 0.1, type: "spring" }}
+          className="mb-8 px-4 py-2 rounded-full text-sm font-medium text-[#e8c47c] border border-[#252525] bg-[#141414] flex items-center gap-2"
+        >
+          <span className="w-2 h-2 rounded-full bg-[#e8c47c]" />
+          Available for Work
+        </motion.div>
 
-        {/* Subtext */}
-        <h3 className="text-lg md:text-xl text-gray-400 mt-4 max-w-2xl">
-          I create <span className="text-indigo-300 font-semibold">visually pleasing</span> 
-          interfaces for the web.
-        </h3>
-        <p className="text-gray-400 mt-6 max-w-3xl leading-relaxed">
-          I am a front-end developer specializing in building (and occasionally designing) 
-          exceptional digital experiences. Currently, I am focused on building responsive 
-          front-end web applications while learning back-end technologies.
-        </p>
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.3 }}
+        >
+          <h1 className="font-display text-5xl sm:text-7xl font-bold tracking-tight mb-4 text-[#e5e5e5]">
+            Mehtab Hussain
+          </h1>
+          <p className="text-xl sm:text-2xl text-[#737373] font-medium">
+            Developer & IT Pro
+          </p>
+        </motion.div>
 
-        {/* Skills */}
-        <p className="text-gray-400 mt-6">Here are a few technologies I’ve been working with recently:</p>
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-6 mt-4 text-gray-300 text-sm md:text-base">
-          <ul className="list-disc list-inside space-y-2">
-            <li>JavaScript</li>
-            <li>TypeScript</li>
-            <li>Firebase</li>
-          </ul>
-          <ul className="list-disc list-inside space-y-2">
-            <li>Next.js</li>
-            <li>Tailwind CSS</li>
-            <li>React.js</li>
-          </ul>
-          <ul className="list-disc list-inside space-y-2">
-            <li>HTML & CSS</li>
-            <li>Git & GitHub</li>
-            <li>Figma</li>
-          </ul>
-        </div>
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.5 }}
+          className="mt-6 text-[#737373] text-base sm:text-lg max-w-2xl leading-relaxed"
+        >
+          I build software products and manage IT systems. Currently running two live SaaS products serving Pakistani schools and retail businesses.
+        </motion.p>
 
-        {/* Buttons */}
-        <div className="mt-10 flex flex-col sm:flex-row gap-4">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.7 }}
+          className="flex flex-col sm:flex-row items-center gap-4 mt-10"
+        >
           <a
-            href="https://drive.google.com/file/d/1f0XYsefuQ_dEjXILP6dxfLt8q6LmDYKW/view?usp=sharing"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="bg-indigo-600 hover:bg-indigo-700 transition text-white font-bold py-3 px-6 rounded-full shadow-lg"
+            href="#projects"
+            onClick={(e) => {
+              e.preventDefault();
+              document.querySelector("#projects")?.scrollIntoView({ behavior: "smooth" });
+            }}
+            className="btn-primary"
           >
-            Download Resume
+            View Projects
           </a>
           <a
-            href="mailto:mehtabmughal688@gmail.com"
-            className="bg-gray-700 hover:bg-gray-800 transition text-white font-bold py-3 px-6 rounded-full shadow-lg"
+            href="#contact"
+            onClick={(e) => {
+              e.preventDefault();
+              document.querySelector("#contact")?.scrollIntoView({ behavior: "smooth" });
+            }}
+            className="btn-outline"
           >
-            Contact Me
+            Get in Touch
           </a>
-        </div>
+        </motion.div>
 
-        <p className="text-gray-400 mt-6">
-          Feel free to reach out if you'd like to collaborate on a project or just want to chat!
-        </p>
-      </main>
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.9 }}
+          className="mt-16 pt-8 border-t border-[#252525] flex flex-wrap justify-center gap-8 sm:gap-16 w-full max-w-3xl"
+        >
+          <div className="text-center">
+            <span className="block font-display text-4xl text-[#e5e5e5] font-bold mb-1">2+</span>
+            <span className="text-[#737373] text-sm uppercase tracking-wider">Years Experience</span>
+          </div>
+          <div className="text-center">
+            <span className="block font-display text-4xl text-[#e5e5e5] font-bold mb-1">2</span>
+            <span className="text-[#737373] text-sm uppercase tracking-wider">Live SaaS Products</span>
+          </div>
+          <div className="text-center">
+            <span className="block font-display text-4xl text-[#e5e5e5] font-bold mb-1">4+</span>
+            <span className="text-[#737373] text-sm uppercase tracking-wider">Roles & Projects</span>
+          </div>
+        </motion.div>
+      </div>
+    </div>
+  );
+};
 
-      <Projects />
-    </>
-  )
-}
-
-export default Hero
+export default Hero;

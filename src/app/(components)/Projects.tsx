@@ -1,154 +1,88 @@
 "use client";
-import React, { useState, useEffect } from "react";
-import Skills from "./Skills";
 
-const Projects = () => {
-  const [selectedProject, setSelectedProject] = useState<number | null>(null);
+import React, { useRef } from "react";
+import { motion, useInView } from "framer-motion";
 
-  const data = [
-    {
-      id: 1,
-      img: "Project1.png",
-      name: "Ecobazar",
-      description:
-        "An eco-friendly e-commerce platform built with React and Tailwind CSS.",
-      github: "https://github.com/mehtabhussain12/eCommerce-Shop-Website",
-      live: "https://e-commerce-shop-website-l1io.vercel.app/",
-      stack: ["React", "Tailwind CSS"],
-    },
-    {
-      id: 2,
-      img: "Project2.png",
-      name: "Fasco",
-      description:
-        "Modern fashion store web app with responsive UI and smooth interactions.",
-      github: "https://github.com/mehtabhussain12/FASCO",
-      live: "https://fasco-35cu.vercel.app/",
-      stack: ["React", "Tailwind CSS"],
-    },
-    {
-      id: 3,
-      img: "Screenshot 2024-11-27 142913.png",
-      name: "Toutem",
-      description:
-        "Discover natural beauty at Toutem — an elegant UI for an online store.",
-      github: "https://github.com/mehtabhussain12/School",
-      live: "https://school-umber-ten.vercel.app/",
-      stack: ["React", "CSS"],
-    },
-    {
-      id: 4,
-      img: "Screenshot 2025-09-24 104913.png",
-      name: "OLX Clone",
-      description:
-        "A functional OLX clone for buying & selling goods with authentication features.",
-      github: "https://github.com/mehtabhussain12/olx-auth",
-      live: "https://olx-auth-self.vercel.app/index.html",
-      stack: ["HTML", "CSS", "JS"],
-    },
-    {
-      id: 5,
-      img: "Screenshot 2025-09-24 105239.png",
-      name: "MarshTech",
-      description:
-        "A modern platform concept for food delivery services, built with React.",
-      github: "https://github.com/mehtabhussain12/itsmarshtech.com",
-      live: "https://itsmarshtech-com.vercel.app/",
-      stack: ["React", "Tailwind CSS"],
-    },
-  ];
+const projects = [
+  {
+    id: 1,
+    name: "School Sahulat",
+    sub: "School Management ERP",
+    description:
+      "Full-featured school management system — fees, attendance, student records, report cards, WhatsApp parent notifications, and Hifz tracking for madrasas. Deployed to live schools in Pakistan.",
+    tech: ["React", "Vite", "Firebase", "PWA", "WhatsApp Bot"],
+    live: "https://schoolsahulat.com",
+  },
+  {
+    id: 2,
+    name: "Universal POS",
+    sub: "Point of Sale Platform",
+    description:
+      "Multi-tenant SaaS POS and inventory management for Pakistani retail businesses. Works offline, supports barcode scanning, multi-branch, WhatsApp daily sales reports, and runs as a PWA.",
+    tech: ["Next.js", "Supabase", "PostgreSQL", "Offline Sync", "PWA"],
+    live: "#contact",
+  },
+];
 
-  useEffect(() => {
-    setSelectedProject(data[0]?.id ?? null);
-  }, []);
+const Projects: React.FC = () => {
+  const ref = useRef<HTMLDivElement>(null);
+  const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <>
-      <section id="projects" className="py-16 bg-gradient-to-b from-black via-gray-900 to-gray-800">
-        <div className="container mx-auto px-6">
-          {/* Heading */}
-          <div className="text-center mb-12">
-            <h1 className="text-4xl md:text-5xl font-extrabold text-white">
-              My <span className="text-indigo-400">Projects</span>
-            </h1>
-            <p className="text-gray-400 mt-4 max-w-2xl mx-auto">
-              Here are some projects I’ve built to sharpen my skills and explore new
-              technologies. Each project helped me practice different aspects of
-              front-end development.
+    <div className="section" ref={ref}>
+      <motion.div
+        initial={{ opacity: 0, y: 40 }}
+        animate={isInView ? { opacity: 1, y: 0 } : {}}
+        transition={{ duration: 0.6 }}
+        className="mb-16"
+      >
+        <p className="text-[#e8c47c] text-sm font-medium uppercase tracking-widest mb-3">
+          Projects
+        </p>
+        <h2 className="section-title">Things I&apos;ve Built</h2>
+      </motion.div>
+
+      <div className="grid md:grid-cols-2 gap-6 max-w-5xl">
+        {projects.map((project, i) => (
+          <motion.div
+            key={project.id}
+            initial={{ opacity: 0, y: 40 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.5, delay: 0.2 + i * 0.15 }}
+            className="card p-8"
+          >
+            <h3 className="font-display text-2xl font-semibold text-[#e5e5e5] mb-1">
+              {project.name}
+            </h3>
+            <p className="text-[#e8c47c] text-sm font-medium mb-4">{project.sub}</p>
+
+            <p className="text-[#737373] text-base leading-relaxed mb-6">
+              {project.description}
             </p>
-          </div>
 
-          {/* Projects Grid */}
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            {data.map((project) => (
-              <div
-                key={project.id}
-                className="bg-[#232732] rounded-xl overflow-hidden shadow-lg hover:scale-105 transform transition duration-300"
-              >
-                {/* Image */}
-                <div className="relative group">
-                  <img
-                    src={project.img}
-                    alt={project.name}
-                    className="w-full h-48 object-cover group-hover:opacity-80 transition"
-                  />
-                  <div className="absolute inset-0 flex justify-center items-center bg-black bg-opacity-50 opacity-0 group-hover:opacity-100 transition">
-                    <a
-                      href={project.live}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="bg-indigo-600 hover:bg-indigo-700 text-white py-2 px-4 rounded-full font-semibold shadow-md"
-                    >
-                      View Live
-                    </a>
-                  </div>
-                </div>
+            <div className="flex flex-wrap gap-2 mb-8">
+              {project.tech.map((t) => (
+                <span
+                  key={t}
+                  className="px-3 py-1 text-xs font-medium rounded bg-[#1c1c1c] text-[#999] border border-[#252525]"
+                >
+                  {t}
+                </span>
+              ))}
+            </div>
 
-                {/* Info */}
-                <div className="p-5 text-center">
-                  <h3 className="text-xl font-bold text-white">{project.name}</h3>
-                  <p className="text-gray-400 text-sm mt-2">{project.description}</p>
-
-                  {/* Tech Stack */}
-                  <div className="flex flex-wrap justify-center gap-2 mt-4">
-                    {project.stack.map((tech, index) => (
-                      <span
-                        key={index}
-                        className="text-xs bg-gray-700 text-gray-300 px-3 py-1 rounded-full"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-
-                  {/* Buttons */}
-                  <div className="mt-6 flex justify-center gap-4">
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="bg-gray-700 hover:bg-gray-800 text-white py-2 px-4 rounded-full text-sm font-semibold"
-                    >
-                      View Code
-                    </a>
-                    <a
-                      href={project.live}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="bg-indigo-600 hover:bg-indigo-700 text-white py-2 px-4 rounded-full text-sm font-semibold"
-                    >
-                      Visit Site
-                    </a>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <Skills />
-    </>
+            <a
+              href={project.live}
+              target={project.live.startsWith("http") ? "_blank" : undefined}
+              rel={project.live.startsWith("http") ? "noopener noreferrer" : undefined}
+              className="text-[#e8c47c] font-medium text-sm hover:text-[#d4a85a] transition-colors"
+            >
+              {project.live.startsWith("http") ? "Visit Site" : "Get in Touch"} &rarr;
+            </a>
+          </motion.div>
+        ))}
+      </div>
+    </div>
   );
 };
 

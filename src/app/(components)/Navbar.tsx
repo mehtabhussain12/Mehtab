@@ -1,114 +1,154 @@
 "use client";
-import React, { FC, useState } from "react";
 
-const Navbar: FC = () => {
+import React, { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { HiMenuAlt3, HiX } from "react-icons/hi";
+
+const navLinks = [
+  { label: "Home", href: "#home" },
+  { label: "Projects", href: "#projects" },
+  { label: "Skills", href: "#skills" },
+  { label: "Contact", href: "#contact" },
+];
+
+const Navbar: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState("home");
+
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 40);
+
+      const sections = navLinks.map((l) => l.href.slice(1));
+      for (let i = sections.length - 1; i >= 0; i--) {
+        const el = document.getElementById(sections[i]);
+        if (el) {
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= 120) {
+            setActiveSection(sections[i]);
+            break;
+          }
+        }
+      }
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const handleClick = (href: string) => {
+    setIsOpen(false);
+    const el = document.querySelector(href);
+    el?.scrollIntoView({ behavior: "smooth" });
+  };
 
   return (
-    <nav className="bg-[#1C1F26] fixed top-0 left-0 w-full z-50 shadow-md">
-      <div className="container mx-auto flex items-center justify-between px-6 py-4">
-        {/* Logo */}
-        <h1 className="text-white text-2xl font-bold tracking-wide">
-          Mehtab <span className="text-indigo-400">Hussain</span>
-        </h1>
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        scrolled
+          ? "bg-[#0a0a0a]/95 border-b border-[#252525] py-3"
+          : "bg-transparent py-5"
+      }`}
+    >
+      <nav className="max-w-7xl mx-auto px-6 flex items-center justify-between">
+        <a
+          href="#home"
+          onClick={(e) => {
+            e.preventDefault();
+            handleClick("#home");
+          }}
+          className="font-display text-xl font-bold tracking-tight text-[#e5e5e5]"
+        >
+          Mehtab<span className="text-[#737373]">.dev</span>
+        </a>
 
-        {/* Desktop Links */}
-        <ul className="hidden md:flex space-x-8 text-white text-lg font-medium">
-          <li>
-            <a
-              href="#home"
-              className="relative transition duration-300 hover:text-indigo-400 after:content-[''] after:block after:w-0 after:h-[2px] after:bg-indigo-400 after:transition-all after:duration-300 hover:after:w-full"
-            >
-              Home
-            </a>
-          </li>
-          <li>
-            <a
-              href="#about"
-              className="relative transition duration-300 hover:text-indigo-400 after:content-[''] after:block after:w-0 after:h-[2px] after:bg-indigo-400 after:transition-all after:duration-300 hover:after:w-full"
-            >
-              About
-            </a>
-          </li>
-          <li>
-            <a
-              href="#projects"
-              className="relative transition duration-300 hover:text-indigo-400 after:content-[''] after:block after:w-0 after:h-[2px] after:bg-indigo-400 after:transition-all after:duration-300 hover:after:w-full"
-            >
-              Projects
-            </a>
-          </li>
-          <li>
-            <a
-              href="#contact"
-              className="relative transition duration-300 hover:text-indigo-400 after:content-[''] after:block after:w-0 after:h-[2px] after:bg-indigo-400 after:transition-all after:duration-300 hover:after:w-full"
-            >
-              Contact
-            </a>
-          </li>
+        <ul className="hidden md:flex items-center gap-1">
+          {navLinks.map((link) => (
+            <li key={link.href}>
+              <a
+                href={link.href}
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleClick(link.href);
+                }}
+                className={`relative px-4 py-2 text-sm font-medium transition-colors duration-200 ${
+                  activeSection === link.href.slice(1)
+                    ? "text-[#e8c47c]"
+                    : "text-[#737373] hover:text-[#e5e5e5]"
+                }`}
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
         </ul>
 
-        {/* Mobile Menu Button */}
-        <div className="md:hidden">
-          <button
-            onClick={() => setIsOpen(!isOpen)}
-            className="text-white focus:outline-none"
-          >
-            {isOpen ? (
-              /* Close Icon */
-              <svg
-                className="w-8 h-8"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M6 18L18 6M6 6l12 12"
-                />
-              </svg>
-            ) : (
-              /* Hamburger Icon */
-              <svg
-                className="w-8 h-8"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M4 6h16M4 12h16M4 18h16"
-                />
-              </svg>
-            )}
-          </button>
-        </div>
-      </div>
+        <a
+          href="#contact"
+          onClick={(e) => {
+            e.preventDefault();
+            handleClick("#contact");
+          }}
+          className="hidden md:inline-flex btn-primary text-sm py-2 px-5"
+        >
+          Hire Me
+        </a>
 
-      {/* Mobile Menu */}
-      {isOpen && (
-        <div className="md:hidden bg-[#1C1F26] px-6 pb-4">
-          <ul className="flex flex-col space-y-4 text-white text-lg font-medium">
-            <li>
-              <a href="#home" onClick={() => setIsOpen(false)}>Home</a>
-            </li>
-            <li>
-              <a href="#about" onClick={() => setIsOpen(false)}>About</a>
-            </li>
-            <li>
-              <a href="#projects" onClick={() => setIsOpen(false)}>Projects</a>
-            </li>
-            <li>
-              <a href="#contact" onClick={() => setIsOpen(false)}>Contact</a>
-            </li>
-          </ul>
-        </div>
-      )}
-    </nav>
+        <button
+          onClick={() => setIsOpen(!isOpen)}
+          className="md:hidden text-[#737373] hover:text-[#e5e5e5] transition-colors p-2"
+          aria-label="Toggle menu"
+        >
+          {isOpen ? <HiX size={24} /> : <HiMenuAlt3 size={24} />}
+        </button>
+      </nav>
+
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.25, ease: "easeInOut" }}
+            className="md:hidden overflow-hidden bg-[#141414] border-b border-[#252525] mt-2 mx-4 rounded-lg"
+          >
+            <ul className="flex flex-col p-4 gap-1">
+              {navLinks.map((link) => (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleClick(link.href);
+                    }}
+                    className={`block px-4 py-3 rounded-lg text-sm font-medium transition-colors ${
+                      activeSection === link.href.slice(1)
+                        ? "text-[#e8c47c]"
+                        : "text-[#737373] hover:text-[#e5e5e5]"
+                    }`}
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+              <li className="mt-2">
+                <a
+                  href="#contact"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleClick("#contact");
+                  }}
+                  className="btn-primary text-sm py-3 justify-center w-full"
+                >
+                  Hire Me
+                </a>
+              </li>
+            </ul>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
   );
 };
 
