@@ -7,6 +7,13 @@ import { HiArrowUpRight } from "react-icons/hi2";
 import { AiOutlineGithub } from "react-icons/ai";
 import { archive, type ArchiveCategory } from "@/data/projects";
 
+const tint: Record<ArchiveCategory, string> = {
+  Websites: "#e8c47c",
+  "Web apps": "#22d3ee",
+  "UI clones": "#a78bfa",
+  Practice: "#4ade80",
+};
+
 const filters: ("All" | ArchiveCategory)[] = ["All", "Websites", "Web apps", "UI clones", "Practice"];
 
 const Archive: React.FC = () => {
@@ -48,12 +55,22 @@ const Archive: React.FC = () => {
               transition={{ duration: 0.25 }}
               className="group card glass rounded-xl overflow-hidden hover:-translate-y-1 transition-transform"
             >
-              {p.image && (
-                <div className="relative aspect-[16/8] overflow-hidden">
+              <div className="relative aspect-[16/8] overflow-hidden">
+                {p.image ? (
                   <Image src={p.image} alt={p.name} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover object-top group-hover:scale-105 transition-transform duration-700" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0d0d12] to-transparent" />
-                </div>
-              )}
+                ) : (
+                  <div
+                    className="absolute inset-0 flex items-center justify-center group-hover:scale-105 transition-transform duration-700"
+                    style={{ background: `radial-gradient(circle at 30% 20%, ${tint[p.category]}55, transparent 60%), linear-gradient(135deg, #15151c, #0b0b10)` }}
+                  >
+                    <span className="font-display font-black text-5xl tracking-tight" style={{ color: `${tint[p.category]}cc` }}>
+                      {p.name.replace(/[^A-Za-z ]/g, "").split(/\s+/).filter(Boolean).map((w) => w[0].toUpperCase()).join("").slice(0, 3)}
+                    </span>
+                    <div className="absolute inset-0 grid-bg opacity-60" />
+                  </div>
+                )}
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0d0d12] to-transparent" />
+              </div>
               <div className="p-5">
                 <div className="flex items-start justify-between gap-3">
                   <h3 className="font-display font-semibold text-[#ededed]">{p.name}</h3>

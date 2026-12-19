@@ -66,6 +66,9 @@ const Hero: React.FC = () => {
         )}
       </motion.div>
 
+      {/* Soft dark halo so the text reads over the 3D scene */}
+      <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_45%_32%_at_50%_50%,rgba(7,7,10,0.72),transparent_70%)]" />
+
       {/* Layer 3: text */}
       <motion.div
         style={{ y: textY, opacity: textOpacity }}

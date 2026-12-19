@@ -170,7 +170,7 @@ const AILab: React.FC = () => {
   const orbY = useTransform(scrollYProgress, [0, 1], [-80, 120]);
 
   return (
-    <div className="relative overflow-hidden">
+    <div className="relative overflow-x-clip">
       <motion.div style={{ y: orbY }} className="absolute top-20 right-[-10%] w-[480px] h-[480px] rounded-full bg-[#a78bfa]/15 blur-[120px] pointer-events-none" />
       <div className="section">
         <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>

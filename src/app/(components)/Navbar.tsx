@@ -79,13 +79,11 @@ const Navbar: React.FC = () => {
           ))}
         </ul>
 
-        <a
-          href="#contact"
-          onClick={() => handleClick("#contact")}
-          className="hidden md:inline-flex btn-primary text-sm py-2 px-5"
-        >
-          Hire Me
-        </a>
+        <div className="hidden md:block">
+          <a href="#contact" onClick={() => handleClick("#contact")} className="btn-primary text-sm py-2 px-5">
+            Hire Me
+          </a>
+        </div>
 
         <button
           onClick={() => setIsOpen(!isOpen)}

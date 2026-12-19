@@ -97,7 +97,7 @@ export default function HeroScene({ scroll, mobile }: Props & { mobile: boolean 
   return (
     <Canvas
       dpr={[1, mobile ? 1.25 : 1.75]}
-      camera={{ position: [0, 0, 7], fov: 45 }}
+      camera={{ position: [0, 0, mobile ? 10 : 7], fov: 45 }}
       gl={{ antialias: !mobile, alpha: true, powerPreference: "high-performance" }}
     >
       <ambientLight intensity={0.35} />
