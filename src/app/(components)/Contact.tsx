@@ -65,7 +65,7 @@ const Contact: React.FC = () => {
         </p>
         <h2 className="section-title">Let&apos;s Work Together</h2>
         <p className="section-subtitle mt-4">
-          Available for part-time, remote, or freelance opportunities.
+          Have a product idea or a business problem? Let's build it — fast.
         </p>
       </motion.div>
 
@@ -74,7 +74,7 @@ const Contact: React.FC = () => {
           initial={{ opacity: 0, x: -30 }}
           animate={isInView ? { opacity: 1, x: 0 } : {}}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="bg-[#141414] border border-[#252525] rounded-xl p-8 sm:p-10 flex flex-col justify-between"
+          className="glass rounded-xl p-8 sm:p-10 flex flex-col justify-between"
         >
           <div>
             <h3 className="font-display text-2xl font-semibold text-[#e5e5e5] mb-2">
@@ -161,7 +161,7 @@ const Contact: React.FC = () => {
           initial={{ opacity: 0, x: 30 }}
           animate={isInView ? { opacity: 1, x: 0 } : {}}
           transition={{ duration: 0.6, delay: 0.4 }}
-          className="bg-[#141414] border border-[#252525] rounded-xl p-8 sm:p-10"
+          className="glass rounded-xl p-8 sm:p-10"
         >
           <form onSubmit={handleSubmit} className="flex flex-col gap-5">
             <div>

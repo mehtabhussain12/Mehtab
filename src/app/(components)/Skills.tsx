@@ -1,71 +1,67 @@
 "use client";
 
 import React, { useRef } from "react";
-import { motion, useInView } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 
-const skills = [
-  {
-    category: "Web Development",
-    items: ["React", "Next.js", "JavaScript", "HTML/CSS", "Vite", "Tailwind"],
-  },
-  {
-    category: "Backend & Database",
-    items: ["Firebase", "Supabase", "PostgreSQL", "Firestore", "REST APIs"],
-  },
-  {
-    category: "AI & Automation",
-    items: ["ChatGPT", "Claude", "Cursor", "v0", "WhatsApp Bots", "Prompt Engineering"],
-  },
-  {
-    category: "IT Support",
-    items: ["Hardware Troubleshooting", "OS Installation", "Networking", "System Config"],
-  },
-  {
-    category: "SaaS Architecture",
-    items: ["Multi-Tenancy", "Offline Sync", "PWA", "Row-Level Security"],
-  },
+const rows = [
+  ["React", "Next.js", "TypeScript", "JavaScript", "Vite", "Tailwind CSS", "Framer Motion", "Three.js", "shadcn/ui", "HTML", "CSS"],
+  ["Firebase", "Firestore", "Supabase", "PostgreSQL", "Row-Level Security", "REST APIs", "Node.js", "Express", "Electron", "Capacitor", "PWA"],
+  ["Claude", "ChatGPT", "Cursor", "v0", "Prompt Engineering", "AI Agents", "WhatsApp Bots", "Multi-Tenancy", "Offline Sync", "Vercel", "Git"],
 ];
+
+const groups = [
+  { title: "Frontend", body: "Fast, animated interfaces in React and Next.js.", c: "#e8c47c" },
+  { title: "Backend & data", body: "Firebase, Supabase and Postgres with secure multi-tenant data.", c: "#22d3ee" },
+  { title: "AI workflow", body: "Claude, ChatGPT and Cursor as daily co-pilots.", c: "#a78bfa" },
+  { title: "Ship everywhere", body: "Web, Windows desktop (Electron) and Android (Capacitor).", c: "#4ade80" },
+];
+
+const Row: React.FC<{ items: string[]; dir: 1 | -1; progress: ReturnType<typeof useScroll>["scrollYProgress"] }> = ({ items, dir, progress }) => {
+  const x = useTransform(progress, [0, 1], dir === 1 ? ["-10%", "-35%"] : ["-35%", "-10%"]);
+  const all = [...items, ...items, ...items];
+  return (
+    <motion.div style={{ x }} className="flex gap-3 w-max">
+      {all.map((t, i) => (
+        <span key={i} className="whitespace-nowrap px-5 py-3 rounded-xl glass font-display text-lg sm:text-2xl text-[#d4d4d4]">
+          {t}
+        </span>
+      ))}
+    </motion.div>
+  );
+};
 
 const Skills: React.FC = () => {
   const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
 
   return (
-    <div className="section" ref={ref}>
-      <motion.div
-        initial={{ opacity: 0, y: 40 }}
-        animate={isInView ? { opacity: 1, y: 0 } : {}}
-        transition={{ duration: 0.6 }}
-        className="mb-16"
-      >
-        <p className="text-[#e8c47c] text-sm font-medium uppercase tracking-widest mb-3">
-          Skills
-        </p>
-        <h2 className="section-title">What I Work With</h2>
-      </motion.div>
+    <div ref={ref} className="relative py-24 sm:py-32 overflow-hidden">
+      <div className="section !py-0">
+        <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }} className="mb-14">
+          <p className="text-[#e8c47c] text-sm font-medium uppercase tracking-widest mb-3">Stack</p>
+          <h2 className="section-title">What I work with</h2>
+        </motion.div>
+      </div>
 
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl">
-        {skills.map((skillGroup, i) => (
+      <div className="space-y-3 -rotate-2">
+        {rows.map((r, i) => (
+          <Row key={i} items={r} dir={i % 2 ? -1 : 1} progress={scrollYProgress} />
+        ))}
+      </div>
+
+      <div className="section !pb-0 grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-16">
+        {groups.map((g, i) => (
           <motion.div
-            key={skillGroup.category}
+            key={g.title}
             initial={{ opacity: 0, y: 30 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.4, delay: 0.15 + i * 0.1 }}
-            className="bg-[#141414] border border-[#252525] rounded-xl p-8 hover:border-[#333] transition-colors"
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: i * 0.08 }}
+            className="glass rounded-xl p-6"
           >
-            <p className="text-[#e8c47c] text-xs font-bold uppercase tracking-widest mb-6">
-              {skillGroup.category}
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {skillGroup.items.map((item) => (
-                <span
-                  key={item}
-                  className="px-3 py-1.5 text-sm font-medium rounded bg-[#1c1c1c] text-[#aaa] border border-[#252525]"
-                >
-                  {item}
-                </span>
-              ))}
-            </div>
+            <div className="w-8 h-1 rounded-full mb-4" style={{ background: g.c }} />
+            <h3 className="font-display font-semibold text-[#ededed] mb-1">{g.title}</h3>
+            <p className="text-sm text-[#8a8a8a]">{g.body}</p>
           </motion.div>
         ))}
       </div>

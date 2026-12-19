@@ -6,8 +6,10 @@ import { HiMenuAlt3, HiX } from "react-icons/hi";
 
 const navLinks = [
   { label: "Home", href: "#home" },
-  { label: "Projects", href: "#projects" },
-  { label: "Skills", href: "#skills" },
+  { label: "Work", href: "#work" },
+  { label: "AI Lab", href: "#ai-lab" },
+  { label: "Archive", href: "#archive" },
+  { label: "Stack", href: "#skills" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -37,27 +39,23 @@ const Navbar: React.FC = () => {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const handleClick = (href: string) => {
+  // Scrolling itself is handled by SmoothScroll (Lenis) or the browser
+  const handleClick = (_href: string) => {
     setIsOpen(false);
-    const el = document.querySelector(href);
-    el?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "bg-[#0a0a0a]/95 border-b border-[#252525] py-3"
+          ? "bg-[#07070a]/70 backdrop-blur-xl border-b border-white/5 py-3"
           : "bg-transparent py-5"
       }`}
     >
       <nav className="max-w-7xl mx-auto px-6 flex items-center justify-between">
         <a
           href="#home"
-          onClick={(e) => {
-            e.preventDefault();
-            handleClick("#home");
-          }}
+          onClick={() => handleClick("#home")}
           className="font-display text-xl font-bold tracking-tight text-[#e5e5e5]"
         >
           Mehtab<span className="text-[#737373]">.dev</span>
@@ -68,10 +66,7 @@ const Navbar: React.FC = () => {
             <li key={link.href}>
               <a
                 href={link.href}
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleClick(link.href);
-                }}
+                onClick={() => handleClick(link.href)}
                 className={`relative px-4 py-2 text-sm font-medium transition-colors duration-200 ${
                   activeSection === link.href.slice(1)
                     ? "text-[#e8c47c]"
@@ -86,10 +81,7 @@ const Navbar: React.FC = () => {
 
         <a
           href="#contact"
-          onClick={(e) => {
-            e.preventDefault();
-            handleClick("#contact");
-          }}
+          onClick={() => handleClick("#contact")}
           className="hidden md:inline-flex btn-primary text-sm py-2 px-5"
         >
           Hire Me
@@ -118,10 +110,7 @@ const Navbar: React.FC = () => {
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      handleClick(link.href);
-                    }}
+                    onClick={() => handleClick(link.href)}
                     className={`block px-4 py-3 rounded-lg text-sm font-medium transition-colors ${
                       activeSection === link.href.slice(1)
                         ? "text-[#e8c47c]"
@@ -135,10 +124,7 @@ const Navbar: React.FC = () => {
               <li className="mt-2">
                 <a
                   href="#contact"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    handleClick("#contact");
-                  }}
+                  onClick={() => handleClick("#contact")}
                   className="btn-primary text-sm py-3 justify-center w-full"
                 >
                   Hire Me

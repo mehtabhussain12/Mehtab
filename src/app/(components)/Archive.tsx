@@ -1,0 +1,88 @@
+"use client";
+
+import React, { useMemo, useState } from "react";
+import Image from "next/image";
+import { motion, AnimatePresence } from "framer-motion";
+import { HiArrowUpRight } from "react-icons/hi2";
+import { AiOutlineGithub } from "react-icons/ai";
+import { archive, type ArchiveCategory } from "@/data/projects";
+
+const filters: ("All" | ArchiveCategory)[] = ["All", "Websites", "Web apps", "UI clones", "Practice"];
+
+const Archive: React.FC = () => {
+  const [filter, setFilter] = useState<(typeof filters)[number]>("All");
+  const list = useMemo(() => (filter === "All" ? archive : archive.filter((p) => p.category === filter)), [filter]);
+
+  return (
+    <div className="section">
+      <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
+        <p className="text-[#22d3ee] text-sm font-medium uppercase tracking-widest mb-3">Archive</p>
+        <h2 className="section-title">Everything else I&apos;ve built</h2>
+        <p className="section-subtitle">Client websites, web apps, UI clones and the practice projects that got me here.</p>
+      </motion.div>
+
+      <div className="flex flex-wrap gap-2 mt-10 mb-8">
+        {filters.map((f) => (
+          <button
+            key={f}
+            onClick={() => setFilter(f)}
+            className={`relative px-4 py-2 rounded-full text-sm font-medium transition-colors ${filter === f ? "text-black" : "text-[#a3a3a3] hover:text-white glass"}`}
+          >
+            {filter === f && <motion.span layoutId="filter-pill" className="absolute inset-0 rounded-full bg-[#e8c47c]" />}
+            <span className="relative">
+              {f} {f !== "All" && <span className="opacity-60">· {archive.filter((p) => p.category === f).length}</span>}
+            </span>
+          </button>
+        ))}
+      </div>
+
+      <motion.div layout className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <AnimatePresence mode="popLayout">
+          {list.map((p) => (
+            <motion.div
+              layout
+              key={p.name}
+              initial={{ opacity: 0, scale: 0.92 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.92 }}
+              transition={{ duration: 0.25 }}
+              className="group card glass rounded-xl overflow-hidden hover:-translate-y-1 transition-transform"
+            >
+              {p.image && (
+                <div className="relative aspect-[16/8] overflow-hidden">
+                  <Image src={p.image} alt={p.name} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover object-top group-hover:scale-105 transition-transform duration-700" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0d0d12] to-transparent" />
+                </div>
+              )}
+              <div className="p-5">
+                <div className="flex items-start justify-between gap-3">
+                  <h3 className="font-display font-semibold text-[#ededed]">{p.name}</h3>
+                  <div className="flex gap-2 text-[#737373] shrink-0">
+                    {p.repo && (
+                      <a href={p.repo} target="_blank" rel="noopener noreferrer" aria-label={`${p.name} on GitHub`} className="hover:text-white">
+                        <AiOutlineGithub size={18} />
+                      </a>
+                    )}
+                    {p.live && (
+                      <a href={p.live} target="_blank" rel="noopener noreferrer" aria-label={`Open ${p.name}`} className="hover:text-[#e8c47c]">
+                        <HiArrowUpRight size={18} />
+                      </a>
+                    )}
+                  </div>
+                </div>
+                <p className="text-sm text-[#8a8a8a] mt-1.5">{p.description}</p>
+                <div className="flex flex-wrap gap-1.5 mt-4">
+                  {p.tech.map((t) => (
+                    <span key={t} className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/[0.04] text-[#9a9a9a]">{t}</span>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+          ))}
+        </AnimatePresence>
+      </motion.div>
+    </div>
+  );
+};
+
+export default Archive;
