@@ -1,118 +1,148 @@
 "use client";
 
-import { useMemo, useRef } from "react";
+import { Suspense, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Float, MeshDistortMaterial, Sparkles, Environment, Lightformer, RoundedBox } from "@react-three/drei";
+import { Image, RoundedBox, Sparkles, MeshReflectorMaterial, Float } from "@react-three/drei";
 import * as THREE from "three";
 
-type Props = { scroll: { get: () => number } };
+type Scroll = { get: () => number };
 
-/** Central morphing core + wireframe shell. */
-function Core({ scroll }: Props) {
-  const shell = useRef<THREE.Mesh>(null);
-  const core = useRef<THREE.Mesh>(null);
-  const group = useRef<THREE.Group>(null);
+// Real screenshots of shipped projects, shown on a rotating 3D ring of screens
+const SHOTS = [
+  "/media/school-sahulat-01.jpg",
+  "/media/ht-pos-01.jpg",
+  "/media/lassi-lab-01.jpg",
+  "/media/asfahan-01.jpg",
+  "/media/marsh-tech.jpg",
+  "/media/school-sahulat-02.jpg",
+  "/media/fasco.jpg",
+  "/media/school-website.jpg",
+  "/media/olx.jpg",
+];
+
+const W = 1.9;
+const H = W * 0.625;
+
+function Screen({ url, angle, radius }: { url: string; angle: number; radius: number }) {
+  const ref = useRef<THREE.Group>(null);
+  const [hover, setHover] = useState(false);
+
+  useFrame(() => {
+    if (!ref.current) return;
+    const s = hover ? 1.12 : 1;
+    ref.current.scale.lerp(new THREE.Vector3(s, s, s), 0.12);
+  });
+
+  return (
+    <group position={[Math.sin(angle) * radius, 0, Math.cos(angle) * radius]} rotation={[0, angle, 0]}>
+      <group
+        ref={ref}
+        onPointerOver={(e) => {
+          e.stopPropagation();
+          setHover(true);
+        }}
+        onPointerOut={() => setHover(false)}
+      >
+        {/* device bezel */}
+        <RoundedBox args={[W + 0.14, H + 0.14, 0.08]} radius={0.06} smoothness={4}>
+          <meshStandardMaterial color="#17181c" metalness={0.8} roughness={0.35} />
+        </RoundedBox>
+        <Image url={url} scale={[W, H]} position={[0, 0, 0.045]} radius={0.05} toneMapped={false} />
+        {/* gold edge glow when hovered */}
+        <mesh position={[0, 0, -0.05]}>
+          <planeGeometry args={[W + 0.5, H + 0.5]} />
+          <meshBasicMaterial color="#e8c47c" transparent opacity={hover ? 0.18 : 0} />
+        </mesh>
+      </group>
+    </group>
+  );
+}
+
+function Ring({ scroll, mobile }: { scroll: Scroll; mobile: boolean }) {
+  const ring = useRef<THREE.Group>(null);
+  const tilt = useRef<THREE.Group>(null);
+  const radius = 3.3;
+  const items = useMemo(() => SHOTS.map((url, i) => ({ url, angle: (i / SHOTS.length) * Math.PI * 2 })), []);
 
   useFrame((state, delta) => {
     const s = scroll.get();
-    if (shell.current) {
-      shell.current.rotation.x += delta * 0.12;
-      shell.current.rotation.y += delta * 0.18;
+    if (ring.current) ring.current.rotation.y += delta * 0.12;
+    if (tilt.current) {
+      // pointer tilts the ring, scroll lifts and spins it away
+      tilt.current.rotation.x = THREE.MathUtils.lerp(tilt.current.rotation.x, -state.pointer.y * 0.12 + s * 0.5, 0.06);
+      tilt.current.rotation.z = THREE.MathUtils.lerp(tilt.current.rotation.z, state.pointer.x * 0.05, 0.06);
+      tilt.current.position.y = THREE.MathUtils.lerp(tilt.current.position.y, (mobile ? 2.7 : 0.5) + s * 2.5, 0.08);
     }
-    if (core.current) core.current.rotation.y -= delta * 0.25;
-    if (group.current) {
-      // scroll pushes the whole thing up, back and spins it
-      group.current.position.y = s * 2.2;
-      group.current.position.z = -s * 3;
-      group.current.rotation.z = s * 1.2;
-    }
-    // pointer parallax on the camera
-    const { pointer, camera } = state;
-    camera.position.x = THREE.MathUtils.lerp(camera.position.x, pointer.x * 0.9, 0.05);
-    camera.position.y = THREE.MathUtils.lerp(camera.position.y, pointer.y * 0.6, 0.05);
-    camera.lookAt(0, 0, 0);
   });
 
   return (
-    <group ref={group}>
-      <Float speed={1.6} rotationIntensity={0.6} floatIntensity={1.2}>
-        <mesh ref={core} scale={1.25}>
-          <icosahedronGeometry args={[1, 24]} />
-          <MeshDistortMaterial
-            color="#e8c47c"
-            emissive="#3b2a5c"
-            emissiveIntensity={0.35}
-            roughness={0.15}
-            metalness={0.9}
-            distort={0.38}
-            speed={2.2}
-          />
+    <group ref={tilt} position={mobile ? [0, 2.7, -1.5] : [2.6, 0.5, 0]} scale={mobile ? 0.62 : 1.05}>
+      <group ref={ring}>
+        {items.map((it) => (
+          <Screen key={it.url} url={it.url} angle={it.angle} radius={radius} />
+        ))}
+      </group>
+      {/* small glowing gold core in the middle of the ring */}
+      <Float speed={2} floatIntensity={0.6}>
+        <mesh>
+          <sphereGeometry args={[0.28, 32, 32]} />
+          <meshBasicMaterial color="#ffd38a" toneMapped={false} />
         </mesh>
-        <mesh ref={shell} scale={2.05}>
-          <icosahedronGeometry args={[1, 1]} />
-          <meshBasicMaterial color="#a78bfa" wireframe transparent opacity={0.28} />
+        <mesh>
+          <torusGeometry args={[0.55, 0.012, 16, 96]} />
+          <meshBasicMaterial color="#e8c47c" toneMapped={false} />
         </mesh>
       </Float>
+      <pointLight position={[0, 0, 0]} intensity={18} distance={8} color="#ffd38a" />
     </group>
   );
 }
 
-/** Ring of floating "code blocks" orbiting the core. */
-function OrbitBlocks({ count, scroll }: { count: number } & Props) {
-  const ref = useRef<THREE.Group>(null);
-  const blocks = useMemo(
-    () =>
-      Array.from({ length: count }, (_, i) => {
-        const a = (i / count) * Math.PI * 2;
-        const r = 3.1 + (i % 3) * 0.35;
-        return {
-          pos: [Math.cos(a) * r, Math.sin(i * 1.7) * 0.6, Math.sin(a) * r] as [number, number, number],
-          size: 0.18 + ((i * 37) % 10) / 45,
-          color: ["#e8c47c", "#a78bfa", "#22d3ee", "#f472b6"][i % 4],
-        };
-      }),
-    [count]
-  );
-
-  useFrame((_, delta) => {
-    if (!ref.current) return;
-    ref.current.rotation.y += delta * (0.15 + scroll.get() * 0.6);
-    ref.current.rotation.x = 0.35 + scroll.get() * 0.4;
+/** Camera looks slightly down on the ring and follows the pointer a little. */
+function CameraRig({ mobile }: { mobile: boolean }) {
+  const target = useMemo(() => new THREE.Vector3(mobile ? 0 : 1.6, mobile ? 0.3 : 0.2, 0), [mobile]);
+  useFrame(({ camera, pointer }) => {
+    camera.position.x = THREE.MathUtils.lerp(camera.position.x, pointer.x * 1.2, 0.04);
+    camera.position.y = THREE.MathUtils.lerp(camera.position.y, 2.4 + pointer.y * 0.8, 0.04);
+    camera.lookAt(target);
   });
-
-  return (
-    <group ref={ref}>
-      {blocks.map((b, i) => (
-        <Float key={i} speed={2 + (i % 3)} floatIntensity={0.8} rotationIntensity={2}>
-          <RoundedBox args={[b.size, b.size, b.size]} radius={0.03} position={b.pos}>
-            <meshStandardMaterial color={b.color} emissive={b.color} emissiveIntensity={0.6} roughness={0.3} metalness={0.4} />
-          </RoundedBox>
-        </Float>
-      ))}
-    </group>
-  );
+  return null;
 }
 
-export default function HeroScene({ scroll, mobile }: Props & { mobile: boolean }) {
+export default function HeroScene({ scroll, mobile }: { scroll: Scroll; mobile: boolean }) {
   return (
     <Canvas
       dpr={[1, mobile ? 1.25 : 1.75]}
-      camera={{ position: [0, 0, mobile ? 10 : 7], fov: 45 }}
-      gl={{ antialias: !mobile, alpha: true, powerPreference: "high-performance" }}
+      camera={{ position: [0, 2.4, 12.5], fov: 36 }}
+      gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
     >
-      <ambientLight intensity={0.35} />
-      <directionalLight position={[5, 5, 5]} intensity={1.4} color="#ffe9c2" />
-      <pointLight position={[-5, -2, 2]} intensity={30} color="#a78bfa" />
-      <pointLight position={[4, -3, -2]} intensity={20} color="#22d3ee" />
-      <Core scroll={scroll} />
-      <OrbitBlocks count={mobile ? 10 : 18} scroll={scroll} />
-      <Sparkles count={mobile ? 60 : 140} scale={[12, 8, 6]} size={2.2} speed={0.4} color="#e8c47c" opacity={0.7} />
-      {/* Studio lighting built in code, so nothing is downloaded at runtime */}
-      <Environment resolution={256}>
-        <Lightformer intensity={2} position={[0, 4, -6]} scale={[10, 3, 1]} color="#ffe9c2" />
-        <Lightformer intensity={1.5} position={[-6, 0, 2]} rotation-y={Math.PI / 2} scale={[8, 2, 1]} color="#a78bfa" />
-        <Lightformer intensity={1.5} position={[6, -1, 2]} rotation-y={-Math.PI / 2} scale={[8, 2, 1]} color="#22d3ee" />
-      </Environment>
+      <color attach="background" args={["#0b0c0e"]} />
+      <fog attach="fog" args={["#0b0c0e", 11, 20]} />
+      <CameraRig mobile={mobile} />
+      <ambientLight intensity={0.7} />
+      <directionalLight position={[4, 6, 6]} intensity={1.2} color="#fff3dc" />
+      <Suspense fallback={null}>
+        <Ring scroll={scroll} mobile={mobile} />
+      </Suspense>
+      <Sparkles count={mobile ? 50 : 110} scale={[14, 6, 8]} size={2} speed={0.3} color="#e8c47c" opacity={0.6} />
+      {!mobile && (
+        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -1.35, 0]}>
+          <planeGeometry args={[40, 40]} />
+          <MeshReflectorMaterial
+            blur={[300, 80]}
+            resolution={512}
+            mixBlur={1}
+            mixStrength={1.2}
+            roughness={1}
+            depthScale={1.1}
+            minDepthThreshold={0.4}
+            maxDepthThreshold={1.4}
+            color="#0e0f12"
+            metalness={0.6}
+            mirror={0.6}
+          />
+        </mesh>
+      )}
     </Canvas>
   );
 }

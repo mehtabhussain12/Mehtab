@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 :root {
-  --color-bg: #07070a;
+  --color-bg: #0b0c0e;
   --color-surface: #141414;
   --color-surface-light: #1c1c1c;
   --color-border: #252525;
@@ -170,7 +170,7 @@ html.lenis, html.lenis body { height: auto; }
 }
 
 .text-gradient {
-  background: linear-gradient(100deg, #f5deb0 0%, #e8c47c 35%, #a78bfa 70%, #22d3ee 100%);
+  background: linear-gradient(100deg, #f7e3b8 0%, #e8c47c 45%, #ff9f68 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

@@ -9,9 +9,9 @@ import { archive, type ArchiveCategory } from "@/data/projects";
 
 const tint: Record<ArchiveCategory, string> = {
   Websites: "#e8c47c",
-  "Web apps": "#22d3ee",
-  "UI clones": "#a78bfa",
-  Practice: "#4ade80",
+  "Web apps": "#ff7849",
+  "UI clones": "#34d399",
+  Practice: "#f2c14e",
 };
 
 const filters: ("All" | ArchiveCategory)[] = ["All", "Websites", "Web apps", "UI clones", "Practice"];
@@ -23,7 +23,7 @@ const Archive: React.FC = () => {
   return (
     <div className="section">
       <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
-        <p className="text-[#22d3ee] text-sm font-medium uppercase tracking-widest mb-3">Archive</p>
+        <p className="text-[#ff7849] text-sm font-medium uppercase tracking-widest mb-3">Archive</p>
         <h2 className="section-title">Everything else I&apos;ve built</h2>
         <p className="section-subtitle">Client websites, web apps, UI clones and the practice projects that got me here.</p>
       </motion.div>
@@ -55,8 +55,21 @@ const Archive: React.FC = () => {
               transition={{ duration: 0.25 }}
               className="group card glass rounded-xl overflow-hidden hover:-translate-y-1 transition-transform"
             >
-              <div className="relative aspect-[16/8] overflow-hidden">
-                {p.image ? (
+              <div className="relative aspect-[16/9] overflow-hidden">
+                {p.video && <span className="absolute z-10 top-2 right-2 text-[10px] font-mono px-2 py-0.5 rounded bg-black/60 text-white/80">▶ hover</span>}
+                {p.video ? (
+                  <video
+                    src={p.video}
+                    poster={p.image}
+                    muted
+                    loop
+                    playsInline
+                    preload="none"
+                    onMouseEnter={(e) => e.currentTarget.play().catch(() => {})}
+                    onMouseLeave={(e) => e.currentTarget.pause()}
+                    className="absolute inset-0 w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
+                  />
+                ) : p.image ? (
                   <Image src={p.image} alt={p.name} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover object-top group-hover:scale-105 transition-transform duration-700" />
                 ) : (
                   <div
@@ -69,7 +82,7 @@ const Archive: React.FC = () => {
                     <div className="absolute inset-0 grid-bg opacity-60" />
                   </div>
                 )}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0d0d12] to-transparent" />
+                <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-[#0d0d12] via-transparent to-transparent" />
               </div>
               <div className="p-5">
                 <div className="flex items-start justify-between gap-3">

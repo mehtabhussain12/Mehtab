@@ -11,8 +11,8 @@ const rows = [
 
 const groups = [
   { title: "Frontend", body: "Fast, animated interfaces in React and Next.js.", c: "#e8c47c" },
-  { title: "Backend & data", body: "Firebase, Supabase and Postgres with secure multi-tenant data.", c: "#22d3ee" },
-  { title: "AI workflow", body: "Claude, ChatGPT and Cursor as daily co-pilots.", c: "#a78bfa" },
+  { title: "Backend & data", body: "Firebase, Supabase and Postgres with secure multi-tenant data.", c: "#ff7849" },
+  { title: "AI workflow", body: "Claude, ChatGPT and Cursor as daily co-pilots.", c: "#34d399" },
   { title: "Ship everywhere", body: "Web, Windows desktop (Electron) and Android (Capacitor).", c: "#4ade80" },
 ];
 

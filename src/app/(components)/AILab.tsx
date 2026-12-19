@@ -15,9 +15,9 @@ const steps = [
 
 const builds = [
   { title: "3D browser games", body: "Cube Island and Cube Blasters — 3D worlds that run in the browser, built with AI agents and published on itch.io.", accent: "#fb923c", icon: "🎮" },
-  { title: "This portfolio", body: "WebGL scene, parallax layers and smooth scrolling — designed and coded together with Claude.", accent: "#a78bfa", icon: "🌀" },
+  { title: "This portfolio", body: "WebGL scene, parallax layers and smooth scrolling — designed and coded together with Claude.", accent: "#34d399", icon: "🌀" },
   { title: "WhatsApp automation", body: "Attendance and fee alerts that reach parents automatically from School Sahulat.", accent: "#25d366", icon: "💬" },
-  { title: "One codebase, 3 platforms", body: "The same React app ships to web, a Windows desktop app and Android.", accent: "#22d3ee", icon: "📦" },
+  { title: "One codebase, 3 platforms", body: "The same React app ships to web, a Windows desktop app and Android.", accent: "#ff7849", icon: "📦" },
 ];
 
 type Demo = { prompt: string; reply: string[]; preview: "cube" | "chat" | "chart" };
@@ -59,7 +59,7 @@ const Preview: React.FC<{ kind: Demo["preview"] }> = ({ kind }) => {
             <div
               key={i}
               className="absolute inset-0 flex items-center justify-center font-display font-black text-2xl text-black border border-black/20"
-              style={{ transform: `${t} translateZ(40px)`, background: ["#e8c47c", "#a78bfa", "#22d3ee", "#f472b6", "#4ade80", "#fb923c"][i] }}
+              style={{ transform: `${t} translateZ(40px)`, background: ["#e8c47c", "#34d399", "#ff7849", "#f2c14e", "#4ade80", "#fb923c"][i] }}
             >
               M
             </div>
@@ -91,7 +91,7 @@ const Preview: React.FC<{ kind: Demo["preview"] }> = ({ kind }) => {
           initial={{ height: 0 }}
           animate={{ height: `${h}%` }}
           transition={{ delay: i * 0.08, type: "spring" }}
-          className="flex-1 rounded-t bg-gradient-to-t from-[#a78bfa] to-[#22d3ee]"
+          className="flex-1 rounded-t bg-gradient-to-t from-[#34d399] to-[#ff7849]"
         />
       ))}
     </div>
@@ -171,10 +171,10 @@ const AILab: React.FC = () => {
 
   return (
     <div className="relative overflow-x-clip">
-      <motion.div style={{ y: orbY }} className="absolute top-20 right-[-10%] w-[480px] h-[480px] rounded-full bg-[#a78bfa]/15 blur-[120px] pointer-events-none" />
+      <motion.div style={{ y: orbY }} className="absolute top-20 right-[-10%] w-[480px] h-[480px] rounded-full bg-[#34d399]/15 blur-[120px] pointer-events-none" />
       <div className="section">
         <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
-          <p className="text-[#a78bfa] text-sm font-medium uppercase tracking-widest mb-3 flex items-center gap-2">
+          <p className="text-[#34d399] text-sm font-medium uppercase tracking-widest mb-3 flex items-center gap-2">
             <HiSparkles /> AI Lab
           </p>
           <h2 className="section-title">
@@ -203,14 +203,14 @@ const AILab: React.FC = () => {
                 </div>
               ))}
               <div className="mt-4 h-1.5 rounded-full bg-white/5 overflow-hidden">
-                <motion.div style={{ width: lineH }} className="h-full bg-gradient-to-r from-[#e8c47c] via-[#a78bfa] to-[#22d3ee]" />
+                <motion.div style={{ width: lineH }} className="h-full bg-gradient-to-r from-[#e8c47c] via-[#34d399] to-[#ff7849]" />
               </div>
             </div>
           </div>
 
           <div className="relative pl-8">
             <div className="absolute left-2 top-0 bottom-0 w-px bg-white/10" />
-            <motion.div style={{ height: lineH }} className="absolute left-2 top-0 w-px bg-gradient-to-b from-[#e8c47c] via-[#a78bfa] to-[#22d3ee]" />
+            <motion.div style={{ height: lineH }} className="absolute left-2 top-0 w-px bg-gradient-to-b from-[#e8c47c] via-[#34d399] to-[#ff7849]" />
             {steps.map((s, i) => (
               <motion.div
                 key={s.tag}
@@ -221,7 +221,7 @@ const AILab: React.FC = () => {
                 className="relative mb-14 last:mb-0 min-h-[18vh]"
               >
                 <span className="absolute -left-[30px] top-1 w-3 h-3 rounded-full bg-[#e8c47c] shadow-[0_0_14px_#e8c47c]" />
-                <p className="text-xs font-mono uppercase tracking-widest text-[#a78bfa] mb-2">Step {i + 1} · {s.tag}</p>
+                <p className="text-xs font-mono uppercase tracking-widest text-[#34d399] mb-2">Step {i + 1} · {s.tag}</p>
                 <p className="text-xl sm:text-2xl font-display text-[#e5e5e5] leading-snug">{s.text}</p>
               </motion.div>
             ))}

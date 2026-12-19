@@ -6,6 +6,7 @@ import { HiMenuAlt3, HiX } from "react-icons/hi";
 
 const navLinks = [
   { label: "Home", href: "#home" },
+  { label: "Reel", href: "#reel" },
   { label: "Work", href: "#work" },
   { label: "AI Lab", href: "#ai-lab" },
   { label: "Archive", href: "#archive" },
@@ -48,7 +49,7 @@ const Navbar: React.FC = () => {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "bg-[#07070a]/70 backdrop-blur-xl border-b border-white/5 py-3"
+          ? "bg-[#0b0c0e]/70 backdrop-blur-xl border-b border-white/5 py-3"
           : "bg-transparent py-5"
       }`}
     >

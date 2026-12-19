@@ -1,5 +1,6 @@
 import Hero from "./(components)/Hero";
 import Work from "./(components)/Work";
+import Showreel from "./(components)/Showreel";
 import AILab from "./(components)/AILab";
 import Archive from "./(components)/Archive";
 import Skills from "./(components)/Skills";
@@ -11,7 +12,10 @@ export default function Home() {
       <section id="home">
         <Hero />
       </section>
-      <section id="work" className="relative z-10 -mt-[20vh]">
+      <section id="reel" className="relative z-10 -mt-[12vh]">
+        <Showreel />
+      </section>
+      <section id="work">
         <Work />
       </section>
       <section id="ai-lab">

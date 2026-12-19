@@ -16,6 +16,9 @@ export interface FeaturedProject {
   mock: MockKind;
   accent: string; // hex used for glow + mock tint
   aiBuilt?: boolean; // built with an AI-assisted workflow
+  video?: string; // real screen recording / reel of the live product
+  image?: string; // real screenshot of the live product
+  gallery?: string[]; // extra real screenshots
 }
 
 export const featured: FeaturedProject[] = [
@@ -32,20 +35,24 @@ export const featured: FeaturedProject[] = [
     mock: "school",
     accent: "#e8c47c",
     aiBuilt: true,
+    video: "/media/school-sahulat.mp4",
+    image: "/media/school-sahulat-01.jpg",
+    gallery: ["/media/school-sahulat-02.jpg", "/media/school-sahulat-03.jpg", "/media/school-sahulat-04.jpg"],
   },
   {
-    slug: "dukaan-pos",
-    name: "DukaanPOS",
-    tagline: "Cloud POS for hardware shops",
+    slug: "ht-pos",
+    name: "HT POS",
+    tagline: "POS for battery & hardware shops",
     description:
-      "Point-of-sale and inventory SaaS for Pakistani hardware shops, with offline sync, barcode printing, reports and WhatsApp alerts. Ships as a desktop app with auto-updates.",
+      "Point-of-sale and inventory SaaS for battery and hardware shops in Pakistan, with offline sync, barcode printing, reports and WhatsApp alerts. Ships as a Windows desktop app with auto-updates.",
     highlights: ["Works offline", "Barcode printing", "Desktop auto-updates"],
     tech: ["Next.js", "TypeScript", "Supabase", "Electron", "Tailwind"],
     live: "https://hardware-pos-omega.vercel.app",
-    liveLabel: "Live demo",
+    liveLabel: "Open the app",
     mock: "pos",
-    accent: "#7cc4e8",
+    accent: "#34d399",
     aiBuilt: true,
+    image: "/media/ht-pos-01.jpg",
   },
   {
     slug: "universal-pos",
@@ -57,7 +64,7 @@ export const featured: FeaturedProject[] = [
     tech: ["Next.js", "Supabase", "PostgreSQL", "PWA"],
     note: "Demo on request", // TODO: add a public link if there is one
     mock: "pos",
-    accent: "#a78bfa",
+    accent: "#ff7849",
   },
   {
     slug: "customer-tracker",
@@ -69,7 +76,7 @@ export const featured: FeaturedProject[] = [
     tech: ["React", "TypeScript", "Supabase", "Tailwind"],
     note: "Client project, demo on request",
     mock: "tracker",
-    accent: "#4ade80",
+    accent: "#34d399",
     aiBuilt: true,
   },
   {
@@ -82,7 +89,7 @@ export const featured: FeaturedProject[] = [
     tech: ["React", "TypeScript", "Supabase", "shadcn/ui"],
     note: "Private build",
     mock: "lms",
-    accent: "#f472b6",
+    accent: "#f2c14e",
   },
   {
     slug: "cube-games",
@@ -94,7 +101,7 @@ export const featured: FeaturedProject[] = [
     tech: ["Three.js", "JavaScript", "WebGL"],
     note: "itch.io link coming", // TODO: add the real itch.io page link
     mock: "games",
-    accent: "#fb923c",
+    accent: "#ff7849",
     aiBuilt: true,
   },
   {
@@ -107,7 +114,7 @@ export const featured: FeaturedProject[] = [
     tech: ["React", "TypeScript", "shadcn/ui", "Tailwind"],
     note: "Private build",
     mock: "quest",
-    accent: "#22d3ee",
+    accent: "#e8c47c",
     aiBuilt: true,
   },
 ];
@@ -122,23 +129,24 @@ export interface ArchiveProject {
   live?: string;
   repo?: string;
   image?: string;
+  video?: string;
 }
 
 const gh = (r: string) => `https://github.com/mehtabhussain12/${r}`;
 
 export const archive: ArchiveProject[] = [
-  { name: "MARSH Tech", description: "Business website for an IT services company.", category: "Websites", tech: ["Next.js", "TypeScript", "Tailwind"], live: "https://itsmarshtech-com.vercel.app", repo: gh("itsmarshtech.com"), image: "/projects/marsh-tech.png" },
-  { name: "Lassi Lab", description: "Brand website for a lassi shop.", category: "Websites", tech: ["React", "Vite", "TypeScript"], live: "https://lassilab.vercel.app", repo: gh("newproject") },
-  { name: "Asfahan Portfolio", description: "Portfolio for a video editor: showreel, edits, services.", category: "Websites", tech: ["HTML", "CSS", "JavaScript"], live: "https://asfahan-portfolio.vercel.app", repo: gh("asfahan-portfolio") },
+  { name: "MARSH Tech", description: "Business website for an IT services company.", category: "Websites", tech: ["Next.js", "TypeScript", "Tailwind"], live: "https://itsmarshtech-com.vercel.app", repo: gh("itsmarshtech.com"), image: "/media/marsh-tech.jpg" },
+  { name: "Lassi Lab", description: "Brand website for a lassi shop.", category: "Websites", tech: ["React", "Vite", "TypeScript"], live: "https://lassilab.vercel.app", repo: gh("newproject"), image: "/media/lassi-lab-01.jpg", video: "/media/lassi-lab.mp4" },
+  { name: "Asfahan Portfolio", description: "Portfolio for a video editor: showreel, edits, services.", category: "Websites", tech: ["HTML", "CSS", "JavaScript"], live: "https://asfahan-portfolio.vercel.app", repo: gh("asfahan-portfolio"), image: "/media/asfahan-01.jpg" },
   { name: "Art Commissions", description: "Gallery, price sheet and contact page for an artist.", category: "Websites", tech: ["HTML", "CSS"], live: "https://benigotmilk.vercel.app" },
-  { name: "School Website", description: "Landing site for a school.", category: "Websites", tech: ["React", "Vite", "Tailwind"], live: "https://school-umber-ten.vercel.app", repo: gh("School"), image: "/projects/school-website.png" },
-  { name: "FASCO", description: "Fashion store front end.", category: "Websites", tech: ["React"], live: "https://fasco-35cu.vercel.app", repo: gh("FASCO"), image: "/projects/fasco.png" },
+  { name: "School Website", description: "Landing site for a school.", category: "Websites", tech: ["React", "Vite", "Tailwind"], live: "https://school-umber-ten.vercel.app", repo: gh("School"), image: "/media/school-website.jpg" },
+  { name: "FASCO", description: "Fashion store front end.", category: "Websites", tech: ["React"], live: "https://fasco-35cu.vercel.app", repo: gh("FASCO"), image: "/media/fasco.jpg" },
   { name: "Candleaf", description: "Candle shop storefront.", category: "Websites", tech: ["React", "Vite", "Tailwind"], live: "https://candleaf-jet.vercel.app", repo: gh("Candleaf") },
   { name: "Positivus", description: "Digital marketing agency landing page.", category: "Websites", tech: ["HTML", "CSS"], live: "https://mehtabhussain12.github.io/Positivus/", repo: gh("Positivus") },
   { name: "Parallax", description: "Parallax scrolling experiment in pure HTML and CSS.", category: "Websites", tech: ["HTML", "CSS"], live: "https://mehtabhussain12.github.io/Parallax/", repo: gh("Parallax") },
   { name: "eCommerce Shop", description: "Shop website with product listing and cart.", category: "Websites", tech: ["React"], live: "https://e-commerce-shop-website.vercel.app", repo: gh("eCommerce-Shop-Website") },
   { name: "Admin Dashboard", description: "Admin dashboard with Firebase data.", category: "Web apps", tech: ["React", "Vite", "Firebase"], repo: gh("admin-dashboard") },
-  { name: "OLX Marketplace", description: "Marketplace with Firebase login and ad posting.", category: "Web apps", tech: ["JavaScript", "Firebase"], live: "https://olx-auth-self.vercel.app", repo: gh("olx-auth"), image: "/projects/olx.png" },
+  { name: "OLX Marketplace", description: "Marketplace with Firebase login and ad posting.", category: "Web apps", tech: ["JavaScript", "Firebase"], live: "https://olx-auth-self.vercel.app", repo: gh("olx-auth"), image: "/media/olx.jpg" },
   { name: "Chat App", description: "Real-time chat with registration and login.", category: "Web apps", tech: ["JavaScript", "Firebase"], repo: gh("chat-app") },
   { name: "Todo App", description: "To-do app with user accounts on Firestore.", category: "Web apps", tech: ["JavaScript", "Firebase"], repo: gh("Todo-app") },
   { name: "Quiz App (TS)", description: "Quiz with name entry, 10 questions and scoring.", category: "Web apps", tech: ["TypeScript"], live: "https://quiz-app-using-ts.vercel.app", repo: gh("quiz-app-using-ts") },
