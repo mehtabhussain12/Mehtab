@@ -142,7 +142,7 @@ const QuestMock = ({ accent }: { accent: string }) => (
         <div className="text-[9px] text-white/50 mb-1">LEVEL 12 · 2,340 XP</div>
         <div className="h-2 rounded-full bg-white/10"><div className="h-full w-3/4 rounded-full" style={{ background: accent }} /></div>
       </div>
-      <div className="text-lg">🔥</div>
+      <div className="text-[10px] font-mono" style={{ color: accent }}>7 day streak</div>
     </div>
     <div className="grid grid-cols-2 gap-2">
       {["Morning run", "Read 20 pages", "Ship a feature", "Drink water"].map((q, i) => (
@@ -158,7 +158,7 @@ const QuestMock = ({ accent }: { accent: string }) => (
 const GamesMock = ({ accent }: { accent: string }) => (
   <div className="w-full h-full rounded-xl overflow-hidden border border-white/10 bg-gradient-to-b from-[#1b2a4a] to-[#0d0d12] relative flex items-center justify-center [perspective:700px]">
     <div className="absolute top-3 left-3 text-[10px] font-mono text-white/60">SCORE 004280</div>
-    <div className="absolute top-3 right-3 flex gap-1">{[1, 2, 3].map((i) => <span key={i} className="text-xs">❤️</span>)}</div>
+    <div className="absolute top-3 right-3 flex gap-1">{[1, 2, 3].map((i) => <span key={i} className="w-2.5 h-2.5 rounded-sm bg-[#ff5f57]" />)}</div>
     <div className="[transform-style:preserve-3d] [transform:rotateX(58deg)_rotateZ(45deg)] grid grid-cols-5 gap-1">
       {Array.from({ length: 25 }).map((_, i) => {
         const tall = [6, 8, 12, 16, 18].includes(i);
@@ -178,6 +178,45 @@ const GamesMock = ({ accent }: { accent: string }) => (
   </div>
 );
 
+
+/** Phone frame with a shop app layout, for the mobile app. */
+const MobileMock = ({ accent }: { accent: string }) => (
+  <div className="w-full h-full rounded-xl bg-[#0d0d12] border border-white/10 flex items-center justify-center gap-6 p-4">
+    {[0, 1].map((k) => (
+      <div key={k} className={`relative w-[150px] sm:w-[170px] aspect-[9/19] rounded-[28px] bg-black p-2 shadow-2xl ${k ? "hidden sm:block translate-y-6" : ""}`}>
+        <div className="absolute top-3 left-1/2 -translate-x-1/2 w-14 h-4 rounded-full bg-black z-10" />
+        <div className="w-full h-full rounded-[22px] bg-[#f6f6f4] overflow-hidden flex flex-col text-black">
+          <div className="px-3 pt-7 pb-2" style={{ background: accent }}>
+            <div className="text-[9px] font-bold text-white/90">{k ? "My order" : "Batteries"}</div>
+            <div className="mt-1.5 h-4 rounded-md bg-white/90" />
+          </div>
+          {k === 0 ? (
+            <div className="grid grid-cols-2 gap-1.5 p-2">
+              {Array.from({ length: 6 }).map((_, i) => (
+                <div key={i} className="rounded-lg bg-white p-1.5 shadow-sm">
+                  <div className="h-8 rounded-md bg-black/10 mb-1" />
+                  <Bar w="80%" c="rgba(0,0,0,0.25)" h="h-1.5" />
+                  <div className="mt-1 text-[7px] font-bold" style={{ color: accent }}>Rs {12 + i * 3},500</div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="p-2 space-y-1.5">
+              {["Order placed", "Packed", "Rider on the way", "Delivered"].map((t, i) => (
+                <div key={t} className="flex items-center gap-1.5 rounded-lg bg-white p-1.5 text-[7px]">
+                  <span className="w-3 h-3 rounded-full" style={{ background: i < 3 ? accent : "rgba(0,0,0,0.15)" }} />
+                  {t}
+                </div>
+              ))}
+              <div className="rounded-lg bg-white p-1.5 text-[7px]">Cash on delivery</div>
+            </div>
+          )}
+        </div>
+      </div>
+    ))}
+  </div>
+);
+
 export default function Mockup({ kind, accent }: { kind: MockKind; accent: string }) {
   switch (kind) {
     case "school":
@@ -192,5 +231,7 @@ export default function Mockup({ kind, accent }: { kind: MockKind; accent: strin
       return <QuestMock accent={accent} />;
     case "games":
       return <GamesMock accent={accent} />;
+    case "mobile":
+      return <MobileMock accent={accent} />;
   }
 }

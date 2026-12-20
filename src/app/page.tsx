@@ -1,35 +1,38 @@
-import Hero from "./(components)/Hero";
-import Work from "./(components)/Work";
-import Showreel from "./(components)/Showreel";
-import AILab from "./(components)/AILab";
-import Archive from "./(components)/Archive";
-import Skills from "./(components)/Skills";
-import Contact from "./(components)/Contact";
+import OS from "@/os/OS";
+import { featured, archive } from "@/data/projects";
 
 export default function Home() {
   return (
     <>
-      <section id="home">
-        <Hero />
-      </section>
-      <section id="reel" className="relative z-10 -mt-[12vh]">
-        <Showreel />
-      </section>
-      <section id="work">
-        <Work />
-      </section>
-      <section id="ai-lab">
-        <AILab />
-      </section>
-      <section id="archive">
-        <Archive />
-      </section>
-      <section id="skills">
-        <Skills />
-      </section>
-      <section id="contact">
-        <Contact />
-      </section>
+      <OS />
+      {/* Plain-text version of the page for search engines and screen readers */}
+      <div className="sr-only">
+        <h1>Mehtab Hussain, software developer</h1>
+        <p>
+          Software developer from Pakistan building school management software, POS systems, installment tracking,
+          mobile apps and websites, with an AI-assisted workflow.
+        </p>
+        <h2>Projects</h2>
+        <ul>
+          {featured.map((p) => (
+            <li key={p.slug}>
+              {p.name}: {p.description} {p.live && <a href={p.live}>{p.live}</a>}
+            </li>
+          ))}
+        </ul>
+        <h2>More builds</h2>
+        <ul>
+          {archive.map((a) => (
+            <li key={a.name}>
+              {a.name}: {a.description}
+            </li>
+          ))}
+        </ul>
+        <h2>Contact</h2>
+        <p>
+          Email <a href="mailto:mehtabmughal688@gmail.com">mehtabmughal688@gmail.com</a>, phone 0327-3366851.
+        </p>
+      </div>
     </>
   );
 }

@@ -1,7 +1,7 @@
 // Single source of truth for every project shown on the site.
 // Anything marked `TODO:` is a placeholder Mehtab still needs to confirm.
 
-export type MockKind = "school" | "pos" | "tracker" | "lms" | "games" | "quest";
+export type MockKind = "school" | "pos" | "tracker" | "lms" | "games" | "quest" | "mobile";
 
 export interface FeaturedProject {
   slug: string;
@@ -14,16 +14,21 @@ export interface FeaturedProject {
   liveLabel?: string;
   note?: string; // shown when there is no public link
   mock: MockKind;
-  accent: string; // hex used for glow + mock tint
+  accent: string; // hex used for the mock tint
+  icon: string; // short label on the desktop icon
+  iconColor: string; // desktop icon background
   aiBuilt?: boolean; // built with an AI-assisted workflow
   video?: string; // real screen recording / reel of the live product
   image?: string; // real screenshot of the live product
+  imageFit?: "contain"; // show the whole screenshot instead of cropping it
   gallery?: string[]; // extra real screenshots
 }
 
 export const featured: FeaturedProject[] = [
   {
     slug: "school-sahulat",
+    icon: "SS",
+    iconColor: "#4f46e5",
     name: "School Sahulat",
     tagline: "School & madrasa management SaaS",
     description:
@@ -41,6 +46,8 @@ export const featured: FeaturedProject[] = [
   },
   {
     slug: "ht-pos",
+    icon: "HT",
+    iconColor: "#111111",
     name: "HT POS",
     tagline: "POS for battery & hardware shops",
     description:
@@ -55,7 +62,24 @@ export const featured: FeaturedProject[] = [
     image: "/media/ht-pos-01.jpg",
   },
   {
+    slug: "battery-shop-app",
+    icon: "ABZ",
+    iconColor: "#dc2626",
+    name: "A. Battery Zone App",
+    tagline: "Mobile shopping app for a battery business",
+    description:
+      "Android app for A. Battery Zone, a battery business: customers and dealers sign in, browse batteries, check scrap rates and order with cash on delivery. Comes with a rider screen for deliveries, an admin panel and half-A4 bill printing.",
+    highlights: ["Customer & dealer login", "Cash on delivery", "Rider + admin panels"],
+    tech: ["Mobile app", "Firebase"],
+    note: "Screenshots coming", // TODO: Mehtab to send screenshots (client name confirmed OK Dec 20)
+    mock: "mobile",
+    accent: "#dc2626",
+    aiBuilt: true,
+  },
+  {
     slug: "universal-pos",
+    icon: "UP",
+    iconColor: "#0f766e",
     name: "Universal POS",
     tagline: "Retail point of sale, multi-branch",
     description:
@@ -67,20 +91,26 @@ export const featured: FeaturedProject[] = [
     accent: "#ff7849",
   },
   {
-    slug: "customer-tracker",
-    name: "Customer Tracker",
-    tagline: "Sales & installment CRM",
+    slug: "installment-tracker",
+    icon: "CTS",
+    iconColor: "#1e3a8a",
+    name: "Customer Tracking System",
+    tagline: "Installment & recovery management",
     description:
-      "Tracks customers, sales and installment plans for shops that sell on credit: due dates, payments received, salesman records and printable reports.",
-    highlights: ["Installment schedules", "Due-date tracking", "Printable reports"],
+      "For shops that sell on installments: customer accounts, installment collection, recovery men and their sheets, defaulters, inventory, expenses and daily reports, with backups. Built bilingual so shop staff can use it in Urdu terms they already know.",
+    highlights: ["Installment collection", "Recovery men & printed sheets", "Defaulter tracking"],
     tech: ["React", "TypeScript", "Supabase", "Tailwind"],
-    note: "Client project, demo on request",
+    note: "Client software, demo on request",
     mock: "tracker",
-    accent: "#34d399",
+    accent: "#1e3a8a",
     aiBuilt: true,
+    image: "/media/installment-01.jpg",
+    imageFit: "contain",
   },
   {
     slug: "learnify-lms",
+    icon: "LMS",
+    iconColor: "#be123c",
     name: "Learnify Academy LMS",
     tagline: "Online learning platform",
     description:
@@ -93,6 +123,8 @@ export const featured: FeaturedProject[] = [
   },
   {
     slug: "cube-games",
+    icon: "3D",
+    iconColor: "#7c3aed",
     name: "Cube Island & Cube Blasters",
     tagline: "3D browser games built with AI",
     description:
@@ -106,6 +138,8 @@ export const featured: FeaturedProject[] = [
   },
   {
     slug: "life-quest",
+    icon: "LQ",
+    iconColor: "#a16207",
     name: "Life Quest",
     tagline: "Gamified habit tracker",
     description:
