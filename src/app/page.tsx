@@ -1,10 +1,10 @@
-import OS from "@/os/OS";
+import Site from "@/components/Site";
 import { featured, archive } from "@/data/projects";
 
 export default function Home() {
   return (
     <>
-      <OS />
+      <Site />
       {/* Plain-text version of the page for search engines and screen readers */}
       <div className="sr-only">
         <h1>Mehtab Hussain, software developer</h1>
