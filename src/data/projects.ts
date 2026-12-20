@@ -136,7 +136,6 @@ const gh = (r: string) => `https://github.com/mehtabhussain12/${r}`;
 
 export const archive: ArchiveProject[] = [
   { name: "MARSH Tech", description: "Business website for an IT services company.", category: "Websites", tech: ["Next.js", "TypeScript", "Tailwind"], live: "https://itsmarshtech-com.vercel.app", repo: gh("itsmarshtech.com"), image: "/media/marsh-tech.jpg" },
-  { name: "Lassi Lab", description: "Brand website for a lassi shop.", category: "Websites", tech: ["React", "Vite", "TypeScript"], live: "https://lassilab.vercel.app", repo: gh("newproject"), image: "/media/lassi-lab-01.jpg", video: "/media/lassi-lab.mp4" },
   { name: "Asfahan Portfolio", description: "Portfolio for a video editor: showreel, edits, services.", category: "Websites", tech: ["HTML", "CSS", "JavaScript"], live: "https://asfahan-portfolio.vercel.app", repo: gh("asfahan-portfolio"), image: "/media/asfahan-01.jpg" },
   { name: "Art Commissions", description: "Gallery, price sheet and contact page for an artist.", category: "Websites", tech: ["HTML", "CSS"], live: "https://benigotmilk.vercel.app" },
   { name: "School Website", description: "Landing site for a school.", category: "Websites", tech: ["React", "Vite", "Tailwind"], live: "https://school-umber-ten.vercel.app", repo: gh("School"), image: "/media/school-website.jpg" },

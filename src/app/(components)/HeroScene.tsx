@@ -11,7 +11,6 @@ type Scroll = { get: () => number };
 const SHOTS = [
   "/media/school-sahulat-01.jpg",
   "/media/ht-pos-01.jpg",
-  "/media/lassi-lab-01.jpg",
   "/media/asfahan-01.jpg",
   "/media/marsh-tech.jpg",
   "/media/school-sahulat-02.jpg",
